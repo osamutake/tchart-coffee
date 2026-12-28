@@ -43,6 +43,25 @@ describe('TimingChart', () => {
     }
   );
 
+  it.each([
+    [`"a""b""c" _~`, 'a&quot;b&quot;c'],
+    [`'a''b''c' _~`, `a'b'c`],
+  ])('unescapes all the doubled quotes in the caption of %j', (line, caption) => {
+    expect(TimingChart.format(line)).toContain(`>${caption}</text>`);
+  });
+
+  // 図の部分だけを比べる (SVG にはソースも埋め込まれるため)
+  const drawing = (line: string) => TimingChart.format(line).split(']]>')[1];
+
+  it.each([
+    ['s =D0|=X=', 's =|D0=X='],
+    ['s =D0[=X=]=', 's =[D0=X=]='],
+    ['s =[=D0]=X=', 's =[=]D0=X='],
+    ['s ="D0" =X=', 's ="D0"=X='],
+  ])('does not skip characters after a label: %j', (line, equivalent) => {
+    expect(drawing(line)).toBe(drawing(equivalent));
+  });
+
   it('does not use HTML entities, which are invalid in standalone SVG files', () => {
     expect(TimingChart.format('a ="x  y"=')).not.toContain('&nbsp;');
   });
