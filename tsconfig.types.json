@@ -1,0 +1,14 @@
+{
+  // パッケージに入れる型定義 (lib/tchart.d.ts) の生成用
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "noEmit": false,
+    "declaration": true,
+    "emitDeclarationOnly": true,
+    "rootDir": "src",
+    "outDir": "lib",
+    "types": []
+  },
+  "include": [],
+  "files": ["src/tchart.ts"]
+}

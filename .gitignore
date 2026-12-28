@@ -1,8 +1,13 @@
 *~
 *.BAK
-npm-debug.log
-node_modules
 .DS_Store
-tmp
-obj
-.sass-cache
+node_modules
+
+# ビルドの生成物
+/lib
+/site
+
+# pnpm watch のログ
+/tsc.log
+/vitest.log
+/eslint.log
