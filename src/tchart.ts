@@ -388,7 +388,7 @@ ${this.elements.join('\n')}
       if (!matches) throw new SyntaxError(`Illegal Line: ${line}`);
       this.elements.push(
         `<text x="${matches[1]}" y="${matches[2]}" text-anchor="middle" ` +
-          `font-size="${this.config.h_line}" ${this.config.signal_font}>${matches[3]}</text>`
+          `font-size="${this.config.h_line}" ${this.config.signal_font}>${escapeText(matches[3])}</text>`
       );
       return;
     }

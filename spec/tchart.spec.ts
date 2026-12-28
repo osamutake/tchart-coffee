@@ -50,6 +50,14 @@ describe('TimingChart', () => {
     expect(TimingChart.format(line)).toContain(`>${caption}</text>`);
   });
 
+  it('escapes special characters in free text', () => {
+    expect(TimingChart.format('%200 10 <-clock "A"')).toContain('>&lt;-clock &quot;A&quot;</text>');
+  });
+
+  it('keeps character references in free text', () => {
+    expect(TimingChart.format('%200 10 &lt;-clock')).toContain('>&lt;-clock</text>');
+  });
+
   // 図の部分だけを比べる (SVG にはソースも埋め込まれるため)
   const drawing = (line: string) => TimingChart.format(line).split(']]>')[1];
 
