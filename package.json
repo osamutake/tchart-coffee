@@ -1,24 +1,67 @@
 {
   "name": "tchart-coffee",
   "version": "1.1.2",
-  "homepage": "https://github.com/osamutake/tchart-coffee",
-  "description": "Online timing chart formatter that converts a source code of a timing chart into SVG graphics on browsers.",
-  "main": "./index.js",
-  "scripts": {
-    "prepublish": "rake"
-  },
+  "description": "Timing chart formatter that converts a source text of a timing chart into SVG graphics, in browsers and Node.js.",
+  "keywords": [
+    "timing-chart",
+    "timing-diagram",
+    "waveform",
+    "svg"
+  ],
+  "homepage": "https://osamutake.github.io/tchart-coffee/",
   "repository": {
     "type": "git",
-    "url": "https://github.com/osamutake/tchart-coffee"
+    "url": "git+https://github.com/osamutake/tchart-coffee.git"
   },
-  "devDependencies": {
-    "coffee-script": ">= 1.10",
-    "uglify-js": "*",
-    "jasmine-node": "*"
+  "license": "MIT",
+  "author": "Osamu Takeuchi <osamu@big.jp>",
+  "type": "module",
+  "main": "./lib/tchart.js",
+  "exports": {
+    ".": {
+      "import": "./lib/tchart.mjs",
+      "require": "./lib/tchart.js"
+    },
+    "./index.js": "./lib/tchart.js",
+    "./lib/*": "./lib/*",
+    "./package.json": "./package.json"
   },
   "bin": {
-    "tchart2svg": "src/tchart2svg"
+    "tchart2svg": "bin/tchart2svg.js"
   },
-  "author": "Osamu Takeuchi <osamu@big.jp>",
-  "license": "MIT"
+  "files": [
+    "lib",
+    "bin/tchart2svg.js"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "packageManager": "pnpm@10.30.3",
+  "scripts": {
+    "dev": "vite --open /editor.html",
+    "build": "pnpm build:lib && pnpm build:site",
+    "build:lib": "node scripts/build-lib.ts",
+    "build:site": "vite build && node scripts/build-docs.ts",
+    "check": "tsc",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "test": "vitest run",
+    "test:package": "node scripts/check-package.ts",
+    "watch": "node scripts/watch.mjs",
+    "prepack": "pnpm build:lib && pnpm test:package"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/markdown-it": "^14.2.0",
+    "@types/node": "^24.19.5",
+    "eslint": "^10.17.0",
+    "globals": "^17.15.1",
+    "markdown-it": "^15.2.2",
+    "prettier": "^3.10.3",
+    "typescript": "~6.0.3",
+    "typescript-eslint": "^8.77.0",
+    "vite": "^8.4.6",
+    "vite-plugin-singlefile": "^2.3.4",
+    "vitest": "^5.1.2"
+  }
 }

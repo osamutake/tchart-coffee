@@ -1,0 +1,23 @@
+textarea {
+  --line: 18px;
+  max-width: 100%;
+  box-sizing: border-box;
+  padding: 0 10px;
+  font-size: 15px;
+  line-height: var(--line);
+  /* ノートのような罫線。文字と一緒にスクロールする */
+  background: linear-gradient(white calc(var(--line) - 1px), #ddd 0) local 0 0 / 100% var(--line);
+  color: black;
+}
+
+label {
+  margin-right: 1em;
+}
+
+#result {
+  overflow-x: auto;
+}
+
+#message[data-state='error'] {
+  color: #c00;
+}

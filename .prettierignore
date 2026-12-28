@@ -1,0 +1,8 @@
+/lib
+/site
+/spec/expectation
+pnpm-lock.yaml
+# チャートの記号が多く、エスケープを足されると読みにくい
+*.md
+# スキル pnpm-watch のひな形と同じ形に保つ
+/scripts/*.mjs

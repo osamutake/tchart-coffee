@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>Timing Chart Formatter</title>
+    <link rel="stylesheet" href="./editor.css" />
+  </head>
+  <body>
+    <h1>Timing Chart Formatter</h1>
+    <textarea id="source" cols="60" rows="10" spellcheck="false" aria-label="Source">
+clock  _~_~_~_~_~_~_~_~_~_~_
+data   =?====X=DATA========X=?====
+valid  _____~~~~~~~~~~______
+ready  _____________[~~]______
+</textarea>
+    <p>
+      <label>Grid: <input id="grid" type="checkbox" /></label>
+      <label>Background: <input id="background" value="white" size="8" /></label>
+    </p>
+    <div id="result"></div>
+    <p id="message" role="status"></p>
+    <p>
+      <button type="button" id="save-svg">Save as SVG</button>
+      <button type="button" id="save-png">Save as PNG</button>
+      <button type="button" id="copy-svg">Copy SVG source</button>
+      <button type="button" id="copy-png">Copy PNG image</button>
+    </p>
+    <p>
+      <a href="https://osamutake.github.io/tchart-coffee/syntax.html" target="_blank"
+        >Need description?</a
+      >
+    </p>
+    <script type="module" src="./editor.ts"></script>
+  </body>
+</html>
