@@ -96,8 +96,13 @@ const STATE_LINES = [[], [0.5], [1], [0], [0, 1]];
 /** 連続した空白を保つ。&nbsp; は HTML の実体参照なので、単体の SVG (XML) では使えない */
 const NBSP = '&#160;';
 
+/** &lt; や &#160; のような参照は、ソースに手で書かれていることがあるので、そのまま残す */
 const escapeText = (text: string): string =>
-  text.replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  text
+    .replace(/&(?!(?:[a-z][a-z0-9]*|#[0-9]+|#x[0-9a-f]+);)/gi, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
 
 /** 1 本の信号のタイミング定義を SVG にする */
 class TimeLine {

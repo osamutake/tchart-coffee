@@ -58,6 +58,14 @@ describe('TimingChart', () => {
     expect(TimingChart.format('%200 10 &lt;-clock')).toContain('>&lt;-clock</text>');
   });
 
+  it.each(['A&B _~', 's =A&B=', 's ="A&B"=', '%20 10 A&B'])('escapes & in %j', (line) => {
+    expect(TimingChart.format(line)).toContain('>A&amp;B</text>');
+  });
+
+  it.each(['&lt;', '&#160;', '&#xA0;'])('keeps the character reference %s', (reference) => {
+    expect(TimingChart.format(`${reference} _~`)).toContain(`>${reference}</text>`);
+  });
+
   // 図の部分だけを比べる (SVG にはソースも埋め込まれるため)
   const drawing = (line: string) => TimingChart.format(line).split(']]>')[1];
 
