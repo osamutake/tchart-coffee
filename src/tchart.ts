@@ -136,11 +136,8 @@ class TimeLine {
   }
 
   parse(line: string): string {
-    // NOTE: 空白と | [ ] では consumed を更新しない。つまり直前の要素と同じ文字数を読み飛ばすので、
-    // `D0|=` のように 2 文字以上の文字列の直後にあると、続く文字も失われる。
-    // CoffeeScript 版からの不具合だが、直すと既存のチャートの出力が変わるため、そのまま残している。
-    let consumed = 1;
     while (line.length > 0) {
+      let consumed = 1; // ラベル以外は 1 文字ずつ読む
       let matches: RegExpExecArray | null;
       if (/^\s/.test(line)) {
         // 読み飛ばす
@@ -159,7 +156,6 @@ class TimeLine {
         }
       } else if ((matches = /^[:\-~_=/\\X*]/.exec(line))) {
         this.addState(matches[0]);
-        consumed = 1;
       } else if ((matches = /^"((?:[^"]|"")*)"/.exec(line))) {
         this.addString(matches[1].replace(/""/g, '"').replace(/ /g, NBSP));
         consumed = matches[0].length;

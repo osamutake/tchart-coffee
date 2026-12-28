@@ -43,6 +43,18 @@ describe('TimingChart', () => {
     }
   );
 
+  // 図の部分だけを比べる (SVG にはソースも埋め込まれるため)
+  const drawing = (line: string) => TimingChart.format(line).split(']]>')[1];
+
+  it.each([
+    ['s =D0|=X=', 's =|D0=X='],
+    ['s =D0[=X=]=', 's =[D0=X=]='],
+    ['s =[=D0]=X=', 's =[=]D0=X='],
+    ['s ="D0" =X=', 's ="D0"=X='],
+  ])('does not skip characters after a label: %j', (line, equivalent) => {
+    expect(drawing(line)).toBe(drawing(equivalent));
+  });
+
   it('does not use HTML entities, which are invalid in standalone SVG files', () => {
     expect(TimingChart.format('a ="x  y"=')).not.toContain('&nbsp;');
   });
