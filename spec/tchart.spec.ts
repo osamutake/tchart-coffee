@@ -43,6 +43,13 @@ describe('TimingChart', () => {
     }
   );
 
+  it.each([
+    [`"a""b""c" _~`, 'a&quot;b&quot;c'],
+    [`'a''b''c' _~`, `a'b'c`],
+  ])('unescapes all the doubled quotes in the caption of %j', (line, caption) => {
+    expect(TimingChart.format(line)).toContain(`>${caption}</text>`);
+  });
+
   // 図の部分だけを比べる (SVG にはソースも埋め込まれるため)
   const drawing = (line: string) => TimingChart.format(line).split(']]>')[1];
 

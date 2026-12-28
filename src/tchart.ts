@@ -401,9 +401,9 @@ ${this.elements.join('\n')}
 
     // 信号名とタイミング定義
     if ((matches = /^"((?:[^"]|"")+)"\s+([^\s].*)$/.exec(line))) {
-      this.formatCaption(matches[1].replace(/""/, '"'));
+      this.formatCaption(matches[1].replace(/""/g, '"'));
     } else if ((matches = /^'((?:[^']|'')+)'\s+([^\s].*)$/.exec(line))) {
-      this.formatCaption(matches[1].replace(/''/, "'"));
+      this.formatCaption(matches[1].replace(/''/g, "'"));
     } else if ((matches = /^([^\s]+)\s+([^\s].*)$/.exec(line))) {
       this.formatCaption(matches[1]);
     } else {
