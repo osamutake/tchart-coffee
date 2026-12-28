@@ -1,6 +1,6 @@
 {
   "name": "tchart-coffee",
-  "version": "1.1.2",
+  "version": "2.0.0",
   "description": "Timing chart formatter that converts a source text of a timing chart into SVG graphics, in browsers and Node.js.",
   "keywords": [
     "timing-chart",
